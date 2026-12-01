@@ -16,10 +16,29 @@ for number in counts:
             del top[3:]
             break
 
+print("Part 1")
 for number in top:
     print(number, counts[number])
 
 product = 1
 for number in top:
+    product *= number
+print(product)
+
+# Part 2: three least common numbers, least common first.
+bottom: list[int] = []
+for number in counts:
+    for i in range(3):
+        if i == len(bottom) or counts[number] < counts[bottom[i]]:
+            bottom.insert(i, number)
+            del bottom[3:]
+            break
+
+print("Part 2")
+for number in bottom:
+    print(number, counts[number])
+
+product = 1
+for number in bottom:
     product *= number
 print(product)
